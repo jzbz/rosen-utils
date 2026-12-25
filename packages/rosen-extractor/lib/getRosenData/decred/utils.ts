@@ -9,6 +9,7 @@ import { DecredRpcTxInput } from './types';
 const HEX_REGEX = /^[0-9a-f]+$/i;
 const STAKE_OR_TREASURY_PREFIX_REGEX = /^(ba|bb|bc|bd|c1|c2|c3)/i;
 const MAX_SCIENTIFIC_EXPONENT = 20;
+const MAX_DECIMAL_STRING_LENGTH = 64;
 const MAX_DECRED_COINS = 21_000_000;
 const MAX_DECRED_ATOMS = 2_100_000_000_000_000n;
 const STAKE_OR_TREASURY_SCRIPT_TYPES = new Set([
@@ -165,7 +166,11 @@ export const dcrAmountToAtoms = (value: number | string): string => {
     return atoms.toString();
   }
   const trimmed = value.trim();
-  if (trimmed.length === 0 || trimmed.startsWith('-')) {
+  if (
+    trimmed.length === 0 ||
+    trimmed.length > MAX_DECIMAL_STRING_LENGTH ||
+    trimmed.startsWith('-')
+  ) {
     throw new Error(`Invalid DCR string amount: ${value}`);
   }
   const expanded = /[eE]/.test(trimmed)

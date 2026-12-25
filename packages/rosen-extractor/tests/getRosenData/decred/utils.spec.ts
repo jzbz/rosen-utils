@@ -143,6 +143,8 @@ describe('Decred rosen-extractor utils', () => {
       expect(() => dcrAmountToAtoms('1e20')).toThrow();
       expect(() => dcrAmountToAtoms('-0.1')).toThrow();
       expect(() => dcrAmountToAtoms('')).toThrow();
+      expect(() => dcrAmountToAtoms('9'.repeat(100))).toThrow();
+      expect(() => dcrAmountToAtoms(`0.${'0'.repeat(70)}1`)).toThrow();
     });
   });
 
